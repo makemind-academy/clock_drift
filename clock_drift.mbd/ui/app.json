@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "Clock Drift",
+  "version": "1.0.1",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/doors"
+  }
+}

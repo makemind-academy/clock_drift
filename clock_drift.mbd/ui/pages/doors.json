@@ -1,0 +1,30 @@
+{
+  "type": "page",
+  "title": "Door log",
+  "version": "1.0.1",
+  "state": { "initial": { "d": { "clocks": [], "log": [], "naive": "", "rule": "", "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "building://doors", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "DEPOT 3 · DOOR LOG",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "box", "width": 460,
+          "child": { "type": "list", "items": "{{d.clocks}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}",
+              "style": { "fontSize": 17, "fontWeight": "bold", "color": "{{item.off ? theme.color.error : theme.color.primary}}" } } } },
+        { "type": "button", "label": "Stand-in: someone walks office → loading bay",
+          "onTap": { "type": "tool", "tool": "door.walk", "params": {} } },
+        { "type": "text", "text": "in the order the server received them:", "style": { "fontSize": 14, "color": "#475569" } },
+        { "type": "box", "width": 560,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 16, "color": "#0f172a" } } } },
+        { "type": "text", "text": "{{d.naive}}", "style": { "fontSize": 15, "color": "#b45309" } },
+        { "type": "text", "text": "{{d.rule}}", "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}

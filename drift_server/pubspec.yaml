@@ -1,0 +1,13 @@
+name: drift_server
+description: "Events from two door sensors are ordered by when the server received them, not by each device's own clock; a device whose clock is more than 2 s off is flagged."
+version: 1.0.1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
